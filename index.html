@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Java Refactor Prompt Builder</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <h1>Java Refactor Prompt Builder</h1>
+        <p>Generate a detailed Copilot prompt for refactoring a Java class with docs, exceptions, and test verification.</p>
+      </div>
+      <div class="pill"><span>Static HTML + CSS + JS</span></div>
+    </header>
+
+    <main>
+      <section class="card" role="form" aria-labelledby="formTitle">
+        <h2 id="formTitle" class="h2">Inputs</h2>
+
+        <div class="row">
+          <div>
+            <label for="javaVersion">Java Version</label>
+            <input type="text" id="javaVersion" placeholder="e.g., 21 or 23" value="21" />
+            <div class="hint">Use the language level present in the project toolchain.</div>
+          </div>
+          <div>
+            <label for="className">Class Name</label>
+            <input type="text" id="className" placeholder="e.g., OrderService" />
+            <div class="hint">Exact file/class to refactor.</div>
+          </div>
+        </div>
+
+        <div class="row mt">
+          <div>
+            <label for="testClassName">Test Class Name</label>
+            <input type="text" id="testClassName" placeholder="e.g., OrderServiceTest" />
+            <div class="hint">Existing test suite used to verify behavior.</div>
+          </div>
+          <div>
+            <label for="projectNotes">Extra Notes (optional)</label>
+            <input type="text" id="projectNotes" placeholder="Constraints, logging framework, domain rules..." />
+            <div class="hint">Add context like logging preferences or exception policy.</div>
+          </div>
+        </div>
+
+        <div class="btnbar mt">
+          <button id="generateBtn" title="Generate prompt">Generate Prompt</button>
+          <button id="copyBtn" class="btn-secondary" title="Copy to clipboard">Copy</button>
+          <button id="downloadBtn" class="btn-ghost" title="Download .txt">Download</button>
+          <span id="status" class="hint" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section class="card mt">
+        <h2 class="h2">Generated Prompt</h2>
+        <textarea id="output" class="output" readonly placeholder="Generated prompt will appear here..."></textarea>
+      </section>
+    </main>
+
+    <p class="footer">Pro tip: Keep API contracts unless there’s a strong reason to change; prefer adding overloads and deprecations.</p>
+  </div>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
